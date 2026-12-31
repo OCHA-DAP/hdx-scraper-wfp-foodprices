@@ -55,7 +55,17 @@ class HAPIOutput:
             if countryiso3s and row["Location"] not in countryiso3s:
                 continue
             pcode_rows.append(row)
-        _, iterator = retriever.get_tabular_rows(AdminLevel.formats_url, dict_form=True)
+        _, iterator = retriever.get_tabular_rows(
+            AdminLevel.legacy_admin_url, dict_form=True
+        )
+        legacy_pcode_rows = []
+        for row in iterator:
+            if countryiso3s and row["Location"] not in countryiso3s:
+                continue
+            legacy_pcode_rows.append(row)
+        _, iterator = retriever.get_tabular_rows(
+            AdminLevel.legacy_formats_url, dict_form=True
+        )
         pcode_formats_rows = []
         for row in iterator:
             if countryiso3s and row["Location"] not in countryiso3s:
@@ -70,7 +80,8 @@ class HAPIOutput:
                 retriever=retriever,
             )
             admin.setup_from_iterable(pcode_rows)
-            admin.load_pcode_formats_from_iterable(pcode_formats_rows)
+            admin.load_legacy_pcodes_from_iterable(legacy_pcode_rows)
+            admin.load_legacy_pcode_formats_from_iterable(pcode_formats_rows)
             self._admins.append(admin)
         self._admins[1].set_parent_admins_from_adminlevels([self._admins[0]])
 
@@ -155,9 +166,13 @@ class HAPIOutput:
             return
 
         if provider_admin2_name:
-            adm2_code, _ = self._admins[1].get_pcode(
-                countryiso3, provider_admin2_name, parent=adm1_code
-            )
+            place = f"{countryiso3}|{provider_admin1_name}|{provider_admin2_name}"
+            if place in self._configuration["pcode_exclude"]:
+                adm2_code = None
+            else:
+                adm2_code, _ = self._admins[1].get_pcode(
+                    countryiso3, provider_admin2_name, parent=adm1_code
+                )
             if adm2_code:
                 base_row["admin2_code"] = adm2_code
                 base_row["admin2_name"] = self._admins[1].pcode_to_name[adm2_code]

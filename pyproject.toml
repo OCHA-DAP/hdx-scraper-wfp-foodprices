@@ -134,3 +134,8 @@ exclude_also = [
     "if TYPE_CHECKING:",
     "@(abc\\.)?abstractmethod",
 ]
+
+# Temporary until hdx-python-country PR #104 is released. Then remove
+# this and raise the floor in dependencies to that release.
+[tool.uv.sources]
+hdx-python-country = { git = "https://github.com/OCHA-DAP/hdx-python-country", branch = "global-pcodes-new-format" }
