@@ -121,9 +121,9 @@ class TestAdminMatching:
             "warning": set(),
             "provider_admin1_name": "Buikwe",
             "provider_admin2_name": "",
-            "admin1_code": "UG1",
+            "admin1_code": "UGA.001",
             "admin1_name": "Central",
-            "admin2_code": "UG1001",
+            "admin2_code": "UGA.001.001",
             "admin2_name": "Buikwe",
             "admin_level": 2,
         }
